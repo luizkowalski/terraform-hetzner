@@ -147,14 +147,14 @@ resource "hcloud_firewall" "allow_http_https" {
     direction  = "in"
     protocol   = "tcp"
     port       = "80"
-    source_ips = var.allowed_http_ips
+    source_ips = concat(local.cloudflare_ip_cidrs, var.allowed_http_ips)
   }
 
   rule {
     direction  = "in"
     protocol   = "tcp"
     port       = "443"
-    source_ips = var.allowed_https_ips
+    source_ips = concat(local.cloudflare_ip_cidrs, var.allowed_https_ips)
   }
 
   apply_to {

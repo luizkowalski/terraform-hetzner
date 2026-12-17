@@ -7,7 +7,7 @@ This is the architecture of our small cluster:
 ### Architecture
 
 It creates two servers: `<project_name>-web` where our application lives and `<project_name>-accessories` where our dependencies like databases and caches live.
-`web` exposes ports 80, 22 and 443, while `accessories` is not accessible from the outside. Root access is disabled on both machines and only the `kamal` user can SSH into them.
+`web` exposes port 22 to everyone and ports 80 and 443 only to [Cloudflare's IP ranges](https://www.cloudflare.com/ips/), so your domain must be proxied through Cloudflare. Use `allowed_http_ips` and `allowed_https_ips` to allow extra ranges. `accessories` is not accessible from the outside. Root access is disabled on both machines and only the `kamal` user can SSH into them.
 
 You can create more servers by updating `web_servers_count` or `accessories_count` in `variables.tf`. If there is more than one web server, a load balancer will be created and all the web servers will be added to it.
 

@@ -96,14 +96,14 @@ variable "allowed_ssh_ips" {
 }
 
 variable "allowed_http_ips" {
-  description = "A list of CIDR-formatted IP address ranges from which HTTP access is allowed."
+  description = "Extra CIDR-formatted IP address ranges allowed on HTTP, in addition to Cloudflare's ranges."
   type        = list(string)
-  default     = ["0.0.0.0/0", "::/0"]
+  default     = []
 }
 
 variable "allowed_https_ips" {
-  description = "A list of CIDR-formatted IP address ranges from which HTTPS access is allowed."
+  description = "Extra CIDR-formatted IP address ranges allowed on HTTPS, in addition to Cloudflare's ranges."
   type        = list(string)
-  default     = ["0.0.0.0/0", "::/0"]
+  default     = []
 }
 
