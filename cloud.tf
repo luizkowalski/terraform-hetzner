@@ -12,7 +12,7 @@ resource "hcloud_network_subnet" "network_subnet" {
   type         = "cloud"
   network_id   = hcloud_network.network.id
   network_zone = "eu-central"
-  ip_range     = "10.0.0.0/24"
+  ip_range     = "10.0.0.0/16"
 }
 
 resource "hcloud_server" "web_server" {
@@ -30,6 +30,7 @@ resource "hcloud_server" "web_server" {
 
   network {
     network_id = hcloud_network.network.id
+    alias_ips  = []
   }
 
   ssh_keys = [
@@ -39,6 +40,11 @@ resource "hcloud_server" "web_server" {
   public_net {
     ipv4_enabled = var.enable_ipv4
     ipv6_enabled = var.enable_ipv6
+  }
+
+  lifecycle {
+    prevent_destroy = true
+    ignore_changes  = [user_data]
   }
 }
 
@@ -51,12 +57,14 @@ resource "hcloud_server" "accessory_server" {
   labels = {
     "http" = "no"
     "ssh"  = "no"
+    "type" = "server"
   }
 
   user_data = data.cloudinit_config.accessories_config[count.index].rendered
 
   network {
     network_id = hcloud_network.network.id
+    alias_ips  = []
   }
 
   ssh_keys = [
@@ -66,6 +74,11 @@ resource "hcloud_server" "accessory_server" {
   public_net {
     ipv4_enabled = var.enable_ipv4
     ipv6_enabled = var.enable_ipv6
+  }
+
+  lifecycle {
+    prevent_destroy = true
+    ignore_changes  = [user_data]
   }
 }
 
@@ -150,7 +163,7 @@ resource "hcloud_firewall" "allow_http_https" {
 }
 
 resource "hcloud_firewall" "block_all_inbound_traffic" {
-  name = "block-inbound-traffic"
+  name = "block-inbound_traffic"
   # Empty rule blocks all inbound traffic
   apply_to {
     label_selector = "ssh=no"
