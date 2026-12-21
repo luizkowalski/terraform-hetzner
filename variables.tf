@@ -53,6 +53,7 @@ variable "accessories_count" {
 variable "project_name" {
   description = "The project name used to prefix resource names (e.g. servers, load balancer). Must contain only lowercase letters, numbers, and hyphens."
   type        = string
+  default     = "hzr"
 
   validation {
     condition     = can(regex("^[a-z0-9-]+$", var.project_name))
